@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA SKIN | Clean, Conscious, Clinical Skincare</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#FDFBF7',
+                            sand: '#F4EFEA',
+                            sage: '#5F7A61',
+                            sagedark: '#475B49',
+                            charcoal: '#2D2D2D',
+                            accent: '#D4AF37', // soft gold
+                            softrose: '#F5E6E1'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #2D2D2D;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5DCD3;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1C4B9;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Promo Banner Bar -->
+    <div class="bg-brand-sage text-white text-center text-xs py-2 px-4 tracking-wider font-light flex justify-center items-center gap-2">
+        <span>✨ COMPLIMENTARY EXPEDITED SHIPPING ON ALL ORDERS OVER $50 ✨</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-brand-sand transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Mobile Menu Trigger -->
+            <button id="mobileMenuBtn" class="md:hidden text-brand-charcoal hover:text-brand-sage transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#" class="flex flex-col items-center">
+                <span class="text-2xl sm:text-3xl font-serif tracking-widest text-brand-charcoal uppercase">Aura Skin</span>
+                <span class="text-[9px] uppercase tracking-[0.25em] -mt-1 text-brand-sage">Botanical Science</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-widest text-brand-charcoal/80 font-medium">
+                <a href="#shop" class="hover:text-brand-sage transition-colors duration-300">Shop All</a>
+                <a href="#concern-section" class="hover:text-brand-sage transition-colors duration-300">Shop by Concern</a>
+                <button onclick="openQuiz()" class="hover:text-brand-sage text-brand-sage font-semibold tracking-wider transition-colors duration-300 flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Skin Quiz
+                </button>
+                <a href="#about" class="hover:text-brand-sage transition-colors duration-300">Our Clean Philosophy</a>
+            </nav>
+
+            <!-- Utility Icons -->
+            <div class="flex items-center space-x-4 sm:space-x-6">
+                <button onclick="openQuiz()" class="hidden sm:flex items-center gap-1.5 text-xs uppercase tracking-wider bg-brand-sand hover:bg-brand-sage hover:text-white px-3.5 py-1.5 rounded-full text-brand-charcoal transition-all duration-300">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Find Routine
+                </button>
+                <button onclick="toggleCart()" class="relative p-1.5 text-brand-charcoal hover:text-brand-sage transition-colors duration-300">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cartCountBadge" class="absolute -top-1 -right-1 bg-brand-sage text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold hidden transition-transform scale-100">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Menu (Slide out) -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-brand-charcoal/60 backdrop-blur-sm hidden transition-all duration-300">
+        <div class="fixed top-0 left-0 bottom-0 w-4/5 max-w-sm bg-brand-cream p-6 shadow-2xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-sand">
+                    <span class="font-serif text-xl tracking-widest">AURA SKIN</span>
+                    <button id="closeMobileMenuBtn" class="text-brand-charcoal hover:text-brand-sage">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col space-y-6 text-base uppercase tracking-widest text-brand-charcoal font-medium">
+                    <a href="#shop" onclick="toggleMobileMenu()" class="hover:text-brand-sage transition-colors">Shop All</a>
+                    <a href="#concern-section" onclick="toggleMobileMenu()" class="hover:text-brand-sage transition-colors">Shop by Concern</a>
+                    <button onclick="toggleMobileMenu(); openQuiz();" class="text-left text-brand-sage font-semibold flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i> Skin Quiz
+                    </button>
+                    <a href="#about" onclick="toggleMobileMenu()" class="hover:text-brand-sage transition-colors">Our Clean Philosophy</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-brand-sand text-xs text-brand-charcoal/60 space-y-2">
+                <p>📍 Clinically tested. Sustainable sourcing.</p>
+                <p>🌿 Vegan & Cruelty Free.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Showcase Section -->
+    <section class="relative bg-gradient-to-b from-brand-sand to-brand-cream py-12 lg:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Left: Content -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-brand-sage/10 text-brand-sage px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Dermatologist Approved
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif text-brand-charcoal leading-tight">
+                    Your skin’s daily dose of <span class="italic text-brand-sage">deep hydration</span>
+                </h1>
+                <p class="text-brand-charcoal/80 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Formulated with clean bioactive botanicals, marine ferments, and pure clinical assets to rebuild your moisture barrier from day one. Free from synthetic fillers and artificial fragrances.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#shop" class="w-full sm:w-auto px-8 py-4 bg-brand-sage hover:bg-brand-sagedark text-white font-medium text-sm tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-lg text-center rounded-sm">
+                        Shop the Collection
+                    </a>
+                    <button onclick="openQuiz()" class="w-full sm:w-auto px-8 py-4 border border-brand-sage text-brand-sage hover:bg-brand-sage hover:text-white font-medium text-sm tracking-widest uppercase transition-all duration-300 text-center rounded-sm flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 animate-pulse"></i> Take Routine Quiz
+                    </button>
+                </div>
+                <!-- Mini Stats / Badges -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-brand-sand/60 text-center lg:text-left">
+                    <div>
+                        <span class="block text-2xl sm:text-3xl font-serif text-brand-sage font-bold">100%</span>
+                        <span class="text-xs text-brand-charcoal/60 uppercase tracking-widest">Vegan Ingredients</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl sm:text-3xl font-serif text-brand-sage font-bold">4.9★</span>
+                        <span class="text-xs text-brand-charcoal/60 uppercase tracking-widest">Over 10k Reviews</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl sm:text-3xl font-serif text-brand-sage font-bold">24H</span>
+                        <span class="text-xs text-brand-charcoal/60 uppercase tracking-widest">Active Hydration</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right: Visuals -->
+            <div class="lg:col-span-6 relative flex justify-center items-center">
+                <!-- Soft background graphic decor -->
+                <div class="absolute -top-10 -left-10 w-72 h-72 bg-brand-softrose rounded-full filter blur-2xl opacity-40 mix-blend-multiply animate-pulse"></div>
+                <div class="absolute -bottom-10 -right-10 w-72 h-72 bg-brand-sand rounded-full filter blur-2xl opacity-40 mix-blend-multiply animate-pulse"></div>
+                
+                <div class="relative w-full max-w-md">
+                    <div class="absolute inset-0 bg-brand-sage rounded-2xl rotate-3 shadow-xl opacity-10"></div>
+                    <!-- Aesthetic Product Showcase Carousel Container -->
+                    <div class="relative bg-white rounded-2xl p-6 shadow-2xl border border-brand-sand">
+                        <div class="relative overflow-hidden rounded-xl h-80 mb-6 bg-brand-sand group">
+                            <img id="heroImage" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=600&auto=format&fit=crop'" alt="Aura Skin Serum" class="w-full h-full object-cover transition-all duration-700 ease-in-out">
+                            <div class="absolute bottom-3 left-3 bg-brand-cream/95 backdrop-blur-md text-brand-charcoal py-1.5 px-3 rounded-md text-xs font-semibold shadow-sm flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span> Clinically Proven Formulations
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-serif text-xl text-brand-charcoal">Resurfacing Peptide Elixir</h3>
+                                <p class="text-xs text-brand-charcoal/60 mt-1">Niacinamide + Multi-Peptides + Rose Extract</p>
+                            </div>
+                            <span class="text-brand-sage font-serif text-lg font-bold">$46.00</span>
+                        </div>
+                        <button onclick="addToCart(3)" class="w-full mt-4 bg-brand-charcoal hover:bg-brand-sage text-white text-xs uppercase tracking-widest py-3 rounded-lg font-medium transition-all duration-300 flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add Best Seller to Bag
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean Philosophy & USP Grid -->
+    <section id="about" class="bg-white py-12 border-y border-brand-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="flex flex-col items-center p-4">
+                    <div class="w-12 h-12 bg-brand-sand rounded-full flex items-center justify-center text-brand-sage mb-4">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-sm tracking-wider uppercase font-medium mb-1">100% Vegan & Pure</h3>
+                    <p class="text-xs text-brand-charcoal/60 leading-relaxed">No parabens, phthalates, or silicones.</p>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <div class="w-12 h-12 bg-brand-sand rounded-full flex items-center justify-center text-brand-sage mb-4">
+                        <i data-lucide="flask" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-sm tracking-wider uppercase font-medium mb-1">Dermatologist Verified</h3>
+                    <p class="text-xs text-brand-charcoal/60 leading-relaxed">Rigorous safety and efficacy testing.</p>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <div class="w-12 h-12 bg-brand-sand rounded-full flex items-center justify-center text-brand-sage mb-4">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-sm tracking-wider uppercase font-medium mb-1">Sustainably Made</h3>
+                    <p class="text-xs text-brand-charcoal/60 leading-relaxed">Eco-friendly carbon neutral supply chain.</p>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <div class="w-12 h-12 bg-brand-sand rounded-full flex items-center justify-center text-brand-sage mb-4">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-sm tracking-wider uppercase font-medium mb-1">Cruelty Free</h3>
+                    <p class="text-xs text-brand-charcoal/60 leading-relaxed">Proud Leaping Bunny certified.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concern Grid Selector Section -->
+    <section id="concern-section" class="py-16 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-xs text-brand-sage uppercase tracking-[0.2em] block mb-2 font-semibold">Tailored Skincare</span>
+                <h2 class="text-3xl sm:text-4xl font-serif text-brand-charcoal leading-tight">Target Your Skin Needs</h2>
+                <p class="text-brand-charcoal/70 mt-3 text-sm">Skincare isn't one-size-fits-all. Select a skin concern to see targeted active solutions formulated just for you.</p>
+            </div>
+
+            <!-- Interactive Filters -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12">
+                <button onclick="setConcernFilter('all')" id="filter-all" class="concern-tab px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 bg-brand-sage text-white shadow-sm">
+                    ✨ Show All Products
+                </button>
+                <button onclick="setConcernFilter('hydration')" id="filter-hydration" class="concern-tab px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 bg-white hover:bg-brand-sand text-brand-charcoal border border-brand-sand">
+                    💧 Dryness & Hydration
+                </button>
+                <button onclick="setConcernFilter('antiaging')" id="filter-antiaging" class="concern-tab px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 bg-white hover:bg-brand-sand text-brand-charcoal border border-brand-sand">
+                    ⏳ Fine Lines & Wrinkles
+                </button>
+                <button onclick="setConcernFilter('brightening')" id="filter-brightening" class="concern-tab px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 bg-white hover:bg-brand-sand text-brand-charcoal border border-brand-sand">
+                    🌟 Dullness & Brightening
+                </button>
+                <button onclick="setConcernFilter('acne')" id="filter-acne" class="concern-tab px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 bg-white hover:bg-brand-sand text-brand-charcoal border border-brand-sand">
+                    🌿 Acne & Blemishes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main E-Commerce Shop Section -->
+    <section id="shop" class="py-12 bg-brand-cream/60 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-sand">
+                <h2 id="catalogHeader" class="text-2xl sm:text-3xl font-serif text-brand-charcoal">The Skincare Collection</h2>
+                <div class="flex items-center gap-2 text-xs uppercase tracking-wider text-brand-charcoal/60">
+                    <span id="productResultCount">6</span> formulated treatments
+                </div>
+            </div>
+
+            <!-- Products Dynamic Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be dynamically generated here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Routine Finder Callout (Mid Page Banner) -->
+    <section class="bg-brand-sand py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="text-brand-sage uppercase tracking-[0.25em] text-xs font-semibold block">AURA routine engine</span>
+            <h2 class="text-3xl sm:text-4xl font-serif text-brand-charcoal max-w-2xl mx-auto leading-snug">
+                Not sure where to start? Build your ritual in under 60 seconds
+            </h2>
+            <p class="text-brand-charcoal/70 text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed">
+                Take our bio-driven Skin Quiz. Tell us about your climate, environment, and daily routine to unlock a science-backed, personalized daily routine.
+            </p>
+            <div class="pt-4">
+                <button onclick="openQuiz()" class="inline-flex items-center gap-2 px-8 py-4 bg-brand-sage hover:bg-brand-sagedark text-white font-medium text-xs tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-lg rounded-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Start the Interactive Quiz
+                </button>
+            </div>
+            <div class="flex items-center justify-center gap-6 pt-6 flex-wrap text-xs text-brand-charcoal/60 font-medium">
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-brand-sage"></i> Science-backed selection</span>
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-brand-sage"></i> 10% off recommended bundle</span>
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-brand-sage"></i> Free swap-outs guaranteed</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skin Science / Philosophy Showcase -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square bg-brand-sand shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop'" alt="Applying facial oil skincare" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-brand-charcoal/10 mix-blend-multiply"></div>
+                </div>
+                <div class="space-y-6">
+                    <span class="text-brand-sage uppercase tracking-[0.2em] text-xs font-semibold block">Clinically Rooted</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif text-brand-charcoal leading-snug">Biomimetic science meets clean, active botanicals</h2>
+                    <p class="text-brand-charcoal/80 text-sm sm:text-base font-light leading-relaxed">
+                        Our laboratory synthesizes ingredients that mimic your skin's natural lipid structure. This ensures highly efficient transport of vitamins, peptides, and botanical nutrients directly into the cellular wall—reducing hypersensitivity reactions and maximizing cellular turn-over.
+                    </p>
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-sand text-brand-sage flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">1</span>
+                            <div>
+                                <h4 class="font-serif text-base text-brand-charcoal font-semibold">Cold-Pressed Extractions</h4>
+                                <p class="text-xs text-brand-charcoal/60 leading-relaxed">Preserving absolute enzyme potency without heating.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-sand text-brand-sage flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">2</span>
+                            <div>
+                                <h4 class="font-serif text-base text-brand-charcoal font-semibold">Multi-Weight Hyaluronic Weights</h4>
+                                <p class="text-xs text-brand-charcoal/60 leading-relaxed">Three weights of HA deliver immediate superficial lock and deep dermal storage.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-sand text-brand-sage flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">3</span>
+                            <div>
+                                <h4 class="font-serif text-base text-brand-charcoal font-semibold">pH Balanced Formula Matrix</h4>
+                                <p class="text-xs text-brand-charcoal/60 leading-relaxed">Every batch strictly adjusted to pH 5.2 - 5.5 to support your acid mantle.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Reviews Grid -->
+    <section class="py-16 bg-brand-cream border-t border-brand-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-xs text-brand-sage uppercase tracking-[0.2em] block mb-2 font-semibold">Aura Testimonials</span>
+                <h2 class="text-3xl font-serif text-brand-charcoal">Real Transformations</h2>
+                <p class="text-brand-charcoal/70 mt-3 text-sm">Unfiltered opinions from real customers on their path to radiating skin confidence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review Card 1 -->
+                <div class="bg-white p-6 rounded-xl border border-brand-sand shadow-sm space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex text-amber-500 gap-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full font-semibold">Verified Buyer</span>
+                    </div>
+                    <p class="text-sm italic text-brand-charcoal/80 leading-relaxed">
+                        "The Barrier Repair Ceramide Cream completely transformed my skin dynamic. In under two weeks, my eczema-prone dry patches are completely smoothed out. Truly worth the price!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-sand flex items-center justify-center font-serif text-brand-sage font-bold">SA</div>
+                        <div>
+                            <h4 class="text-xs font-semibold text-brand-charcoal">Sophia Al-Jamil</h4>
+                            <p class="text-[10px] text-brand-charcoal/50">Skin Type: Dry & Sensitive</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review Card 2 -->
+                <div class="bg-white p-6 rounded-xl border border-brand-sand shadow-sm space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex text-amber-500 gap-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full font-semibold">Verified Buyer</span>
+                    </div>
+                    <p class="text-sm italic text-brand-charcoal/80 leading-relaxed">
+                        "As a dermatologist, I am incredibly critical of skincare lines. Aura Skin utilizes active botanical concentrations that make physiological sense. Highly recommend the Vitamin C serum."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-sand flex items-center justify-center font-serif text-brand-sage font-bold">EM</div>
+                        <div>
+                            <h4 class="text-xs font-semibold text-brand-charcoal">Dr. Elena Moreno</h4>
+                            <p class="text-[10px] text-brand-charcoal/50">Skin Type: Combination</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review Card 3 -->
+                <div class="bg-white p-6 rounded-xl border border-brand-sand shadow-sm space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex text-amber-500 gap-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full font-semibold">Verified Buyer</span>
+                    </div>
+                    <p class="text-sm italic text-brand-charcoal/80 leading-relaxed">
+                        "The Skin Quiz recommended a simple cleanser + salicylic wash routine. My stubborn hormonal acne around the chin cleared up in three weeks without drying my surrounding areas out."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-sand flex items-center justify-center font-serif text-brand-sage font-bold">MK</div>
+                        <div>
+                            <h4 class="text-xs font-semibold text-brand-charcoal">Marcus K.</h4>
+                            <p class="text-[10px] text-brand-charcoal/50">Skin Type: Acne-Prone & Oily</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Cart Sliding Drawer Overlay -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 bg-brand-charcoal/60 backdrop-blur-sm hidden transition-opacity duration-300">
+        <div id="cartContentPanel" class="fixed top-0 right-0 bottom-0 w-full sm:w-[480px] bg-brand-cream shadow-2xl flex flex-col justify-between transition-transform duration-300 transform translate-x-full">
+            <!-- Cart Header -->
+            <div class="p-6 border-b border-brand-sand flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-6 h-6 text-brand-sage"></i>
+                    <h3 class="font-serif text-xl text-brand-charcoal">Your Shopping Bag</h3>
+                </div>
+                <button onclick="toggleCart()" class="text-brand-charcoal hover:text-brand-sage p-1 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Free Shipping Progress Tracker -->
+            <div class="px-6 py-4 bg-brand-sand border-b border-brand-sand/60">
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                    <span id="shippingGoalText">Add $18.00 more for Free Shipping</span>
+                    <span class="text-brand-sage">Goal: $50.00</span>
+                </div>
+                <div class="w-full bg-white rounded-full h-2 overflow-hidden">
+                    <div id="shippingProgressBar" class="bg-brand-sage h-full w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items Scroll Area -->
+            <div id="cartItemsList" class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Rendered dynamically by JS -->
+                <div class="flex flex-col items-center justify-center py-20 text-center space-y-4">
+                    <div class="w-16 h-16 bg-brand-sand rounded-full flex items-center justify-center text-brand-charcoal/40">
+                        <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-sm font-medium text-brand-charcoal/60">Your bag is currently empty.</p>
+                    <button onclick="toggleCart()" class="px-6 py-2.5 bg-brand-sage text-white text-xs uppercase tracking-widest rounded-sm font-semibold hover:bg-brand-sagedark transition-colors">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Footer (Checkout details) -->
+            <div id="cartSummary" class="p-6 border-t border-brand-sand bg-white space-y-4">
+                <div class="flex justify-between text-sm text-brand-charcoal/75">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-serif font-bold text-brand-charcoal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-xs text-brand-charcoal/50">
+                    <span>Shipping & Taxes</span>
+                    <span class="italic text-emerald-600" id="cartShippingValue">Calculated at next step</span>
+                </div>
+                <div class="pt-2 border-t border-brand-sand">
+                    <div class="flex justify-between text-base font-semibold text-brand-charcoal">
+                        <span>Total Due</span>
+                        <span id="cartTotalDue" class="font-serif text-lg font-bold text-brand-sage">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="pt-4 space-y-3">
+                    <button id="checkoutBtn" onclick="initiateCheckout()" class="w-full py-4 bg-brand-sage hover:bg-brand-sagedark text-white font-semibold text-sm tracking-widest uppercase transition-all duration-300 text-center rounded-sm flex items-center justify-center gap-2">
+                        <i data-lucide="lock" class="w-4 h-4"></i> Proceed to Secure Checkout
+                    </button>
+                    <p class="text-[10px] text-center text-brand-charcoal/50 flex items-center justify-center gap-1.5">
+                        <i data-lucide="shield" class="w-3.5 h-3.5 text-brand-sage"></i> 100% Encrypted Safe Checkout Engine
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Skin Quiz Modal Wizard -->
+    <div id="quizModal" class="fixed inset-0 z-50 bg-brand-charcoal/70 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-brand-cream rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-brand-sand flex flex-col justify-between max-h-[90vh]">
+            <!-- Quiz Header -->
+            <div class="p-6 border-b border-brand-sand flex items-center justify-between bg-white">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-brand-sage"></i>
+                    <h3 class="font-serif text-xl text-brand-charcoal">Interactive Routine Finder</h3>
+                </div>
+                <button onclick="closeQuiz()" class="text-brand-charcoal hover:text-brand-sage transition-colors p-1">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Main Steps Container -->
+            <div id="quizFormContainer" class="p-6 sm:p-8 overflow-y-auto flex-1">
+                <!-- Step 1: Skin Type -->
+                <div id="quizStep1" class="quiz-step space-y-6">
+                    <div class="text-center space-y-2">
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-brand-sage">Step 1 of 3</span>
+                        <h4 class="text-2xl font-serif text-brand-charcoal">Describe your overall skin dynamic</h4>
+                        <p class="text-xs text-brand-charcoal/60 max-w-md mx-auto">This guides our baseline ingredient profile selection.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <button onclick="selectQuizOption(1, 'dry')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">A</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Dry / Tight</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Experiences flaking, tight pores, dull surface look.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(1, 'oily')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">B</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Oily / Shiny</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Enlarged pores, regular midday shine, active breakouts.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(1, 'sensitive')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">C</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Sensitive / Red</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Prone to stinging, constant flush redness, reacts easily.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(1, 'normal')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">D</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Combination</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Oily T-zone (forehead, nose) with dry, tight cheeks.</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Main Goal/Concern -->
+                <div id="quizStep2" class="quiz-step space-y-6 hidden">
+                    <div class="text-center space-y-2">
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-brand-sage">Step 2 of 3</span>
+                        <h4 class="text-2xl font-serif text-brand-charcoal">What is your primary skincare target?</h4>
+                        <p class="text-xs text-brand-charcoal/60 max-w-md mx-auto">Select the active correction you want our formulation to achieve.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <button onclick="selectQuizOption(2, 'hydration')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">A</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Deep, Long-Lasting Moisture</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Rebuild the barrier, plumping cellular structures.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(2, 'antiaging')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">B</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Smoothing Fine Lines & Wrinkles</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Synthesizing collagen matrix with peptide chains.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(2, 'brightening')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">C</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Fading Dark Spots & Dullness</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Evening skin tone and boosting glow with organic Vitamin C.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(2, 'acne')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">D</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Clearing breakouts & Blemishes</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Calm active inflammation, regulate sebum levels gently.</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Age Range / Life Phase -->
+                <div id="quizStep3" class="quiz-step space-y-6 hidden">
+                    <div class="text-center space-y-2">
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-brand-sage">Step 3 of 3</span>
+                        <h4 class="text-2xl font-serif text-brand-charcoal">Specify your age demographic</h4>
+                        <p class="text-xs text-brand-charcoal/60 max-w-md mx-auto">As skin matures, moisture transfer rates drop. This helps calibrate viscosity.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <button onclick="selectQuizOption(3, '20s')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">A</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">Under 30</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Focused primarily on proactive protection and skin balance.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(3, '30s-40s')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">B</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">30s - 40s</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Targeting early cell renewal depletion, initial fine lines.</p>
+                            </div>
+                        </button>
+                        <button onclick="selectQuizOption(3, '50s+')" class="quiz-option-btn p-5 border border-brand-sand rounded-xl bg-white text-left hover:border-brand-sage hover:bg-brand-sand/30 transition-all flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full border border-brand-sand flex items-center justify-center text-xs font-bold text-brand-sage">C</span>
+                            <div>
+                                <h5 class="font-semibold text-sm">50s & Above</h5>
+                                <p class="text-xs text-brand-charcoal/50 mt-1">Maximizing lipid enrichment, skin barrier density protection.</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Loading Screen -->
+                <div id="quizStepLoading" class="quiz-step space-y-6 hidden py-12 flex flex-col items-center justify-center text-center">
+                    <div class="relative w-24 h-24">
+                        <div class="absolute inset-0 rounded-full border-4 border-brand-sand animate-ping"></div>
+                        <div class="absolute inset-2 rounded-full border-4 border-brand-sage border-t-transparent animate-spin"></div>
+                        <div class="absolute inset-4 bg-brand-cream rounded-full flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-brand-sage"></i>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <h4 class="text-xl font-serif text-brand-charcoal">Calibrating Active Formulations...</h4>
+                        <p class="text-xs text-brand-charcoal/60 max-w-xs mx-auto">Cross-matching skin conditions with our botanical matrix engine.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5: Result Page -->
+                <div id="quizStepResult" class="quiz-step space-y-6 hidden">
+                    <div class="text-center space-y-2">
+                        <div class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-100 px-3 py-1 rounded-full text-xs font-semibold">
+                            <i data-lucide="badge-check" class="w-4 h-4"></i> Formulation Diagnostic Complete
+                        </div>
+                        <h4 class="text-2xl font-serif text-brand-charcoal">Your Custom Clean Routine</h4>
+                        <p class="text-xs text-brand-charcoal/60 max-w-md mx-auto">This curated three-step ritual acts in synergy to cleanse, treat, and seal.</p>
+                    </div>
+
+                    <!-- Dynamic Recommended Bundle Products Grid -->
+                    <div id="quizRecommendations" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <!-- Instantiated dynamically -->
+                    </div>
+
+                    <!-- Bundle Promotion Callout -->
+                    <div class="bg-brand-sand rounded-xl p-5 border border-brand-sand flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-brand-sage bg-white py-1 px-2.5 rounded-full inline-block mb-1">Exclusive Bundle Deal</span>
+                            <h5 class="font-semibold text-sm">Save 15% on the Complete System</h5>
+                            <p class="text-xs text-brand-charcoal/60">Unlock your skin's perfect balance. 3 products working in complete sync.</p>
+                        </div>
+                        <div class="text-right flex flex-col items-end flex-shrink-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs line-through text-brand-charcoal/40" id="bundleOriginalPrice">$124.00</span>
+                                <span class="font-serif text-xl font-bold text-brand-sage" id="bundleDiscountedPrice">$105.40</span>
+                            </div>
+                            <span class="text-[10px] text-emerald-600 font-semibold uppercase tracking-wider">You save $18.60</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Wizard Navigation Controls Footer -->
+            <div id="quizFooter" class="p-6 border-t border-brand-sand bg-white flex items-center justify-between">
+                <button id="quizPrevBtn" onclick="prevQuizStep()" class="text-xs uppercase tracking-widest font-semibold text-brand-charcoal/60 hover:text-brand-charcoal flex items-center gap-1.5 opacity-0 pointer-events-none transition-all duration-300">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+                </button>
+                <div id="quizProgressIndicators" class="flex gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-brand-sage"></span>
+                    <span class="w-2 h-2 rounded-full bg-brand-sand"></span>
+                    <span class="w-2 h-2 rounded-full bg-brand-sand"></span>
+                </div>
+                <button id="quizNextBtn" onclick="nextQuizStep()" class="px-6 py-3 bg-brand-sage hover:bg-brand-sagedark text-white text-xs uppercase tracking-widest font-bold rounded-sm transition-all duration-300">
+                    Next Step
+                </button>
+                <!-- This will display on the result page -->
+                <button id="quizAddBundleBtn" onclick="addAllQuizItemsToCart()" class="hidden px-6 py-3 bg-brand-sage hover:bg-brand-sagedark text-white text-xs uppercase tracking-widest font-bold rounded-sm transition-all duration-300 flex items-center gap-1.5">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add Complete Ritual to Bag
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Detail Modal -->
+    <div id="productDetailModal" class="fixed inset-0 z-50 bg-brand-charcoal/70 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-brand-cream rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl border border-brand-sand flex flex-col lg:flex-row max-h-[90vh]">
+            <!-- Close Trigger inside modal wrapper -->
+            <button onclick="closeProductDetail()" class="absolute top-4 right-4 lg:fixed lg:top-8 lg:right-8 text-white hover:text-brand-cream p-1 transition-colors">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+
+            <!-- Left column: Imagery -->
+            <div class="w-full lg:w-1/2 bg-brand-sand relative min-h-[300px] lg:min-h-full">
+                <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover max-h-[40vh] lg:max-h-none">
+                <span id="modalProductBadge" class="absolute top-4 left-4 bg-brand-sage text-white text-[10px] tracking-widest uppercase font-bold py-1 px-3 rounded-full">Best Seller</span>
+            </div>
+
+            <!-- Right Column: Product Core Details -->
+            <div id="modalProductContent" class="w-full lg:w-1/2 p-6 sm:p-8 overflow-y-auto max-h-[50vh] lg:max-h-[90vh] space-y-6">
+                <div>
+                    <span id="modalProductCategory" class="text-[10px] tracking-[0.2em] uppercase text-brand-sage font-bold">Category</span>
+                    <h3 id="modalProductName" class="text-2xl sm:text-3xl font-serif text-brand-charcoal mt-1">Product Name</h3>
+                    <div class="flex items-center gap-2 mt-2">
+                        <div class="flex text-amber-500 gap-0.5" id="modalProductStars">
+                            <!-- filled by logic -->
+                        </div>
+                        <span class="text-xs text-brand-charcoal/50" id="modalProductReviewsCount">(412 reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Price and Add to Bag -->
+                <div class="flex items-center justify-between pb-4 border-b border-brand-sand">
+                    <span id="modalProductPrice" class="text-2xl font-serif text-brand-sage font-bold">$42.00</span>
+                    <button id="modalAddButton" class="px-6 py-3 bg-brand-sage hover:bg-brand-sagedark text-white text-xs uppercase tracking-widest font-bold rounded-sm transition-all duration-300 flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to Bag
+                    </button>
+                </div>
+
+                <!-- Short description -->
+                <p id="modalProductDesc" class="text-sm text-brand-charcoal/80 font-light leading-relaxed">
+                    Product Description goes here. Keep it clean and readable.
+                </p>
+
+                <!-- Active ingredient tags -->
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-wider font-semibold text-brand-charcoal">Key Botanical Actives:</span>
+                    <div id="modalProductIngredients" class="flex flex-wrap gap-1.5">
+                        <!-- dynamically inserted tags -->
+                    </div>
+                </div>
+
+                <!-- Tabbed Routine breakdown -->
+                <div class="bg-white p-4 rounded-xl border border-brand-sand space-y-4 text-xs">
+                    <div class="flex border-b border-brand-sand pb-2 gap-4">
+                        <span class="font-bold text-brand-sage border-b border-brand-sage pb-2">How to Use</span>
+                        <span class="text-brand-charcoal/50">Skin Benefits</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-sage flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold block text-brand-charcoal uppercase tracking-wider text-[10px]">Frequency & Period</span>
+                                <span id="modalProductUsage" class="text-brand-charcoal/70">Apply 2-3 drops morning and night on freshly cleansed, damp skin. Follow with moisturizer.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold block text-brand-charcoal uppercase tracking-wider text-[10px]">Perfect For</span>
+                                <span id="modalProductTarget" class="text-brand-charcoal/70">Ideal for dullness, dehydrated spots, or skin showing initial environmental lines. Suitable for sensitive skin types.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert / Toast Notification Center -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 max-w-sm pointer-events-none">
+        <!-- Dyn toasted elements -->
+    </div>
+
+    <!-- Checkout Modal simulation -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="bg-brand-cream rounded-2xl p-8 max-w-md w-full shadow-2xl border border-brand-sand text-center space-y-6">
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-100">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-serif text-2xl text-brand-charcoal">Order Securely Placed!</h3>
+                <p class="text-sm text-brand-charcoal/70">Thank you for chosen Aura Skin Botanical Science. Your order payment was processed securely. You will receive an email invoice shortly.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-brand-sand text-xs text-left space-y-1">
+                <div class="flex justify-between">
+                    <span class="text-brand-charcoal/50">Simulated Order Ref:</span>
+                    <span class="font-mono font-bold" id="orderRefText">#AUR-83726-NY</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-brand-charcoal/50">Status:</span>
+                    <span class="text-emerald-600 font-bold">Processing (Expedited)</span>
+                </div>
+            </div>
+            <button onclick="closeCheckout()" class="w-full py-3 bg-brand-sage hover:bg-brand-sagedark text-white text-xs uppercase tracking-widest font-bold rounded-sm transition-colors">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-charcoal text-brand-cream/90 pt-16 pb-8 border-t border-brand-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Left col: Brand bio -->
+            <div class="space-y-4">
+                <span class="font-serif text-2xl tracking-widest text-white uppercase block">Aura Skin</span>
+                <p class="text-xs text-brand-cream/60 leading-relaxed font-light">
+                    Harnessing the restorative powers of cold-pressed botanicals, combined with dermatologist-verified active clinical compounds to deliver gentle but visible transformations.
+                </p>
+                <!-- Trust icons -->
+                <div class="flex items-center gap-4 text-brand-cream/40 pt-2">
+                    <i data-lucide="instagram" class="w-5 h-5 hover:text-white transition-colors cursor-pointer"></i>
+                    <i data-lucide="facebook" class="w-5 h-5 hover:text-white transition-colors cursor-pointer"></i>
+                    <i data-lucide="twitter" class="w-5 h-5 hover:text-white transition-colors cursor-pointer"></i>
+                </div>
+            </div>
+
+            <!-- Col 2: Navigation Links -->
+            <div class="space-y-4">
+                <h4 class="text-sm uppercase tracking-widest font-semibold text-white">Direct Directory</h4>
+                <ul class="space-y-2 text-xs text-brand-cream/60">
+                    <li><a href="#shop" class="hover:text-white transition-colors">Shop All Products</a></li>
+                    <li><a href="#concern-section" class="hover:text-white transition-colors">Shop by Target Skin Goal</a></li>
+                    <li><button onclick="openQuiz()" class="hover:text-white transition-colors text-left">Clinical Skin Quiz</button></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">Clean Sourcing Principles</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Customer Care -->
+            <div class="space-y-4">
+                <h4 class="text-sm uppercase tracking-widest font-semibold text-white">Customer Support</h4>
+                <ul class="space-y-2 text-xs text-brand-cream/60">
+                    <li><span class="block">📞 Support Hotline: +1 (800) AURA-SKIN</span></li>
+                    <li><span class="block">✉️ General Queries: support@auraskin.care</span></li>
+                    <li><span class="block">🕒 Hours: Monday - Friday, 9AM to 5PM EST</span></li>
+                    <li><span class="block">📦 30-Day Happiness Guarantee Swap Plan</span></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Newsletter -->
+            <div class="space-y-4">
+                <h4 class="text-sm uppercase tracking-widest font-semibold text-white">Join the Ritual</h4>
+                <p class="text-xs text-brand-cream/60 leading-relaxed font-light">
+                    Subscribe to receive early announcements of raw small-batch collection drops, dermatological advice articles, and 10% off your next purchase.
+                </p>
+                <form id="newsletterForm" onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+                    <input type="email" required placeholder="Enter email address" class="bg-brand-cream/10 border border-brand-cream/20 text-xs text-white rounded-md px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-brand-sage placeholder-brand-cream/40">
+                    <button type="submit" class="bg-brand-sage hover:bg-brand-sagedark text-white font-bold text-xs px-4 py-2 uppercase tracking-widest rounded-md transition-colors">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-brand-cream/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-brand-cream/40">
+            <p>© 2026 AURA SKIN Botanical Science Laboratories. All rights reserved.</p>
+            <div class="flex gap-4">
+                <span class="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
+                <span class="hover:text-white cursor-pointer transition-colors">Terms of Service</span>
+                <span class="hover:text-white cursor-pointer transition-colors">FDA Disclaimer</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Database and App Controller Logic Script -->
+    <script>
+        // --- DATA MOCK BASE (Skin products database) ---
+        const PRODUCTS_DB = [
+            {
+                id: 1,
+                name: "Prebiotic Oat Cleansing Milk",
+                category: "Cleanser",
+                concern: ["hydration", "acne"],
+                ingredients: ["Colloidal Oat", "Prebiotics", "Chamomilla Extract"],
+                tagline: "Ultra-soothing creamy cleanser to restore lipids",
+                price: 24.00,
+                stars: 5,
+                reviewsCount: 382,
+                badge: "Cruelty-Free Approved",
+                usage: "Massage 2 pumps onto damp face in AM/PM. Rinse thoroughly with lukewarm water.",
+                target: "Excellent for sensitive skin, damaged dry moisture barriers, or mild hormonal redness.",
+                img: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Triple-Weight Hyaluronic Acid Ampoule",
+                category: "Serum",
+                concern: ["hydration"],
+                ingredients: ["3x Hyaluronic Acid", "Pro-Vitamin B5", "Marine Algae"],
+                tagline: "Instant clinical multi-depth hydration locking",
+                price: 38.00,
+                stars: 5,
+                reviewsCount: 412,
+                badge: "Highly Hydrating",
+                usage: "Apply 4 drops to clean, damp skin morning and night. Press gently into the face.",
+                target: "Designed for dry, rough, dehydrated, flaky skin conditions, or fine surface lines.",
+                img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "15% Vitamin C Radiance Serum",
+                category: "Serum",
+                concern: ["brightening", "antiaging"],
+                ingredients: ["L-Ascorbic Acid", "Ferulic Acid", "Vitamin E"],
+                tagline: "High-potency antioxidant serum for radical glow",
+                price: 46.00,
+                stars: 4.9,
+                reviewsCount: 520,
+                badge: "Best Seller",
+                usage: "Pat 3-4 drops gently over cheeks and forehead in the Morning. Always follow with daily sunscreen.",
+                target: "Targets uneven texture, dullness, hyperpigmentation, photoaging, and sun damage.",
+                img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Ceramide Barrier Repair Moisturizer",
+                category: "Moisturizer",
+                concern: ["hydration", "antiaging"],
+                ingredients: ["Ceramide NP/AP", "Phytosphingosine", "Shea Butter"],
+                tagline: "Rich, velvety shield to rebuild cellular density",
+                price: 42.00,
+                stars: 5,
+                reviewsCount: 681,
+                badge: "Dermatologist Favorite",
+                usage: "Apply a pea-sized amount over the entire face as the final step of your evening ritual.",
+                target: "Formulated for deep cellular moisture defense, skin barrier compromises, and age-related lipid depletion.",
+                img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Bio-Retinol Renewing Complex",
+                category: "Serum",
+                concern: ["antiaging", "acne"],
+                ingredients: ["Bakuchiol", "0.5% Retinol", "Niacinamide"],
+                tagline: "Overnight structural collagen synthesis correction",
+                price: 48.00,
+                stars: 4.8,
+                reviewsCount: 299,
+                badge: "Advanced Active",
+                usage: "Apply 2 pumps at Night on clean, completely dry skin. Start by using 2 times a week.",
+                target: "Smoothes deeper wrinkles, clears hormonal skin impurities, and maximizes skin cell renewal rate.",
+                img: "https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 6,
+                name: "2% Salicylic Acid Blemish Clarifier",
+                category: "Moisturizer",
+                concern: ["acne"],
+                ingredients: ["Salicylic Acid (BHA)", "Tea Tree Oil", "Centella Asiatica"],
+                tagline: "Deep pore exfoliation without protective striping",
+                price: 29.00,
+                stars: 4.9,
+                reviewsCount: 310,
+                badge: "Acne Clear",
+                usage: "Apply locally to active breakout spots or lightly all over clean face in PM.",
+                target: "Excellent for blackheads, whiteheads, sebum imbalances, clogged pores, and cystic breakouts.",
+                img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=600&auto=format&fit=crop"
+            }
+        ];
+
+        // --- GLOBAL STATES ---
+        let currentCart = [];
+        let activeConcernFilter = 'all';
+
+        // Quiz State
+        let currentQuizStep = 1;
+        let quizAnswers = {
+            skinType: '',
+            concern: '',
+            age: ''
+        };
+
+        // --- ON LOAD BOOTSTRAP ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render products
+            renderProducts();
+            
+            // Lucide Icons initialization
+            lucide.createIcons();
+
+            // Setup Mobile Menu triggers
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && closeMobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+                closeMobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+        });
+
+        // --- PRODUCT RENDERING LOGIC ---
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const countLabel = document.getElementById('productResultCount');
+            if (!grid) return;
+
+            // Filter products
+            const filtered = activeConcernFilter === 'all' 
+                ? PRODUCTS_DB 
+                : PRODUCTS_DB.filter(p => p.concern.includes(activeConcernFilter));
+
+            countLabel.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center text-brand-charcoal/60">
+                        <i data-lucide="info" class="w-12 h-12 mx-auto text-brand-sand mb-4"></i>
+                        <p>No products match this concern selection. Check out the "Show All" catalog!</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                // Stars generation
+                let starElements = '';
+                for (let i = 1; i <= 5; i++) {
+                    const filled = i <= Math.floor(product.stars);
+                    starElements += `<i data-lucide="star" class="w-3.5 h-3.5 ${filled ? 'fill-amber-500 text-amber-500' : 'text-brand-sand'}"></i>`;
+                }
+
+                return `
+                    <div class="bg-white rounded-xl overflow-hidden border border-brand-sand hover:border-brand-sage hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
+                        <!-- Top Image area -->
+                        <div class="relative bg-brand-sand aspect-square overflow-hidden cursor-pointer" onclick="openProductDetail(${product.id})">
+                            <span class="absolute top-3 left-3 bg-brand-cream/95 backdrop-blur-md text-brand-charcoal text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded shadow-sm z-10">
+                                ${product.badge}
+                            </span>
+                            <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <!-- Quick View Overlay -->
+                            <div class="absolute inset-0 bg-brand-charcoal/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                <span class="bg-white/95 backdrop-blur-md text-brand-charcoal text-xs uppercase tracking-widest font-bold py-2 px-4 rounded-sm shadow-md">
+                                    Quick Inspect
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Product Stats & Info -->
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div class="space-y-1">
+                                <span class="text-[9px] uppercase tracking-wider text-brand-sage font-semibold">${product.category}</span>
+                                <h3 class="font-serif text-lg text-brand-charcoal group-hover:text-brand-sage transition-colors cursor-pointer" onclick="openProductDetail(${product.id})">
+                                    ${product.name}
+                                </h3>
+                                <div class="flex items-center gap-1.5 pt-0.5">
+                                    <div class="flex gap-0.5">${starElements}</div>
+                                    <span class="text-[10px] text-brand-charcoal/50">(${product.reviewsCount})</span>
+                                </div>
+                                <p class="text-xs text-brand-charcoal/60 line-clamp-2 mt-2 leading-relaxed font-light">
+                                    ${product.tagline}
+                                </p>
+                            </div>
+
+                            <!-- Bottom Price & CTA -->
+                            <div class="flex items-center justify-between pt-4 mt-4 border-t border-brand-sand/60">
+                                <span class="font-serif text-base font-bold text-brand-charcoal">$${product.price.toFixed(2)}</span>
+                                <button onclick="addToCart(${product.id})" class="text-xs uppercase tracking-widest font-bold bg-brand-sand text-brand-charcoal hover:bg-brand-sage hover:text-white px-3.5 py-2.5 rounded-md transition-all duration-300 flex items-center gap-1.5">
+                                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // re-init icons
+            lucide.createIcons();
+        }
+
+        // --- CONCERN FILTER ACTION ---
+        function setConcernFilter(concern) {
+            activeConcernFilter = concern;
+            
+            // Adjust visual tab styles
+            const tabs = document.querySelectorAll('.concern-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brand-sage', 'text-white', 'shadow-sm');
+                tab.classList.add('bg-white', 'text-brand-charcoal', 'border', 'border-brand-sand');
+            });
+
+            const activeTab = document.getElementById(`filter-${concern}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-brand-charcoal', 'border', 'border-brand-sand');
+                activeTab.classList.add('bg-brand-sage', 'text-white', 'shadow-sm');
+            }
+
+            // Update UI
+            renderProducts();
+
+            // Smooth scroll catalog into view if user clicks concern
+            const catalog = document.getElementById('shop');
+            if (catalog) {
+                catalog.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // --- SHOPPING CART LOGIC ---
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const panel = document.getElementById('cartContentPanel');
+            
+            if (drawer.classList.contains('hidden')) {
+                // Open
+                drawer.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.classList.remove('translate-x-full');
+                }, 50);
+                updateCartUI();
+            } else {
+                // Close
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    drawer.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS_DB.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = currentCart.find(item => item.product.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                currentCart.push({
+                    product: product,
+                    quantity: 1
+                });
+            }
+
+            showToast(`"${product.name}" added to bag.`);
+            updateCartUI();
+            
+            // Auto open cart drawer
+            const drawer = document.getElementById('cartDrawer');
+            if (drawer.classList.contains('hidden')) {
+                toggleCart();
+            }
+        }
+
+        function updateCartQuantity(productId, modifier) {
+            const item = currentCart.find(i => i.product.id === productId);
+            if (!item) return;
+
+            item.quantity += modifier;
+            if (item.quantity <= 0) {
+                // remove item
+                currentCart = currentCart.filter(i => i.product.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const itemsList = document.getElementById('cartItemsList');
+            const countBadge = document.getElementById('cartCountBadge');
+            const subtotalLabel = document.getElementById('cartSubtotal');
+            const totalLabel = document.getElementById('cartTotalDue');
+            const shippingProgressText = document.getElementById('shippingGoalText');
+            const shippingBar = document.getElementById('shippingProgressBar');
+
+            // Badge count
+            const totalItems = currentCart.reduce((acc, curr) => acc + curr.quantity, 0);
+            if (totalItems > 0) {
+                countBadge.textContent = totalItems;
+                countBadge.classList.remove('hidden');
+                countBadge.classList.add('scale-110');
+                setTimeout(() => countBadge.classList.remove('scale-110'), 200);
+            } else {
+                countBadge.classList.add('hidden');
+            }
+
+            // Calculations
+            const subtotal = currentCart.reduce((acc, curr) => acc + (curr.product.price * curr.quantity), 0);
+            const shippingCost = subtotal >= 50 || subtotal === 0 ? 0 : 5.99;
+            const finalTotal = subtotal + shippingCost;
+
+            // Free shipping logic
+            if (subtotal === 0) {
+                shippingProgressText.textContent = "Your shopping bag is currently empty.";
+                shippingBar.style.width = `0%`;
+            } else if (subtotal >= 50) {
+                shippingProgressText.innerHTML = "🎉 Congratulations! You have unlocked <strong>Free Standard Shipping</strong>!";
+                shippingBar.style.width = `100%`;
+            } else {
+                const remainder = 50 - subtotal;
+                shippingProgressText.innerHTML = `Add <strong>$${remainder.toFixed(2)}</strong> more for FREE Shipping`;
+                const percent = (subtotal / 50) * 100;
+                shippingBar.style.width = `${percent}%`;
+            }
+
+            subtotalLabel.textContent = `$${subtotal.toFixed(2)}`;
+            const shippingValueLabel = document.getElementById('cartShippingValue');
+            if (subtotal === 0) {
+                shippingValueLabel.textContent = "Add products to calculate";
+            } else {
+                shippingValueLabel.textContent = shippingCost === 0 ? "Free Shipping" : `$${shippingCost.toFixed(2)}`;
+            }
+            totalLabel.textContent = `$${finalTotal.toFixed(2)}`;
+
+            // Render elements
+            if (currentCart.length === 0) {
+                itemsList.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-20 text-center space-y-4">
+                        <div class="w-16 h-16 bg-brand-sand rounded-full flex items-center justify-center text-brand-charcoal/40">
+                            <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-sm font-medium text-brand-charcoal/60">Your bag is currently empty.</p>
+                        <button onclick="toggleCart()" class="px-6 py-2.5 bg-brand-sage text-white text-xs uppercase tracking-widest rounded-sm font-semibold hover:bg-brand-sagedark transition-colors">
+                            Continue Shopping
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            itemsList.innerHTML = currentCart.map(item => `
+                <div class="flex items-center gap-4 py-4 border-b border-brand-sand/60 last:border-0">
+                    <img src="${item.product.img}" alt="${item.product.name}" class="w-16 h-16 rounded-lg object-cover border border-brand-sand">
+                    <div class="flex-1 space-y-1">
+                        <span class="text-[9px] uppercase tracking-wider text-brand-sage font-bold">${item.product.category}</span>
+                        <h4 class="text-xs font-semibold text-brand-charcoal line-clamp-1">${item.product.name}</h4>
+                        <span class="text-xs font-serif font-bold text-brand-charcoal">$${item.product.price.toFixed(2)}</span>
+                        
+                        <!-- Count modifier -->
+                        <div class="flex items-center gap-2 pt-1.5">
+                            <button onclick="updateCartQuantity(${item.product.id}, -1)" class="w-5 h-5 bg-brand-sand hover:bg-brand-sage hover:text-white rounded flex items-center justify-center text-xs transition-colors">
+                                <i data-lucide="minus" class="w-3 h-3"></i>
+                            </button>
+                            <span class="text-xs font-bold font-mono px-1.5">${item.quantity}</span>
+                            <button onclick="updateCartQuantity(${item.product.id}, 1)" class="w-5 h-5 bg-brand-sand hover:bg-brand-sage hover:text-white rounded flex items-center justify-center text-xs transition-colors">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button onclick="updateCartQuantity(${item.product.id}, -${item.quantity})" class="text-brand-charcoal/40 hover:text-red-500 transition-colors p-1">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- SIMULATED SECURE CHECKOUT ---
+        function initiateCheckout() {
+            if (currentCart.length === 0) {
+                showToast("Please add items to your bag before checking out.");
+                return;
+            }
+
+            // Close cart first
+            toggleCart();
+
+            // Open Checkout confirmation simulation
+            const checkoutModal = document.getElementById('checkoutModal');
+            const refLabel = document.getElementById('orderRefText');
+            
+            // Random order code
+            const randomCode = "AUR-" + Math.floor(10000 + Math.random() * 90000) + "-BD";
+            refLabel.textContent = randomCode;
+
+            setTimeout(() => {
+                checkoutModal.classList.remove('hidden');
+            }, 300);
+        }
+
+        function closeCheckout() {
+            // Reset bag upon successful checkout
+            currentCart = [];
+            updateCartUI();
+            
+            document.getElementById('checkoutModal').classList.add('hidden');
+            showToast("Bag emptied successfully.");
+        }
+
+        // --- INTERACTIVE PRODUCT DETAILS MODAL ---
+        function openProductDetail(productId) {
+            const product = PRODUCTS_DB.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalProductImage').src = product.img;
+            document.getElementById('modalProductBadge').textContent = product.badge;
+            document.getElementById('modalProductCategory').textContent = product.category;
+            document.getElementById('modalProductName').textContent = product.name;
+            document.getElementById('modalProductDesc').textContent = product.tagline;
+            document.getElementById('modalProductPrice').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('modalProductReviewsCount').textContent = `(${product.reviewsCount} verified reviews)`;
+            document.getElementById('modalProductUsage').textContent = product.usage;
+            document.getElementById('modalProductTarget').textContent = product.target;
+
+            // Fill active ingredient tags
+            const ingredientContainer = document.getElementById('modalProductIngredients');
+            ingredientContainer.innerHTML = product.ingredients.map(ing => `
+                <span class="bg-brand-sand border border-brand-sand text-brand-charcoal text-[10px] uppercase tracking-wider font-semibold py-1 px-2.5 rounded-full">
+                    🧪 ${ing}
+                </span>
+            `).join('');
+
+            // Stars
+            const starContainer = document.getElementById('modalProductStars');
+            let starHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const filled = i <= Math.floor(product.stars);
+                starHTML += `<i data-lucide="star" class="w-4 h-4 ${filled ? 'fill-amber-500 text-amber-500' : 'text-brand-sand'}"></i>`;
+            }
+            starContainer.innerHTML = starHTML;
+
+            // Hook up add to bag action
+            const addButton = document.getElementById('modalAddButton');
+            addButton.onclick = () => {
+                addToCart(product.id);
+                closeProductDetail();
+            };
+
+            // Display
+            const detailModal = document.getElementById('productDetailModal');
+            detailModal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProductDetail() {
+            document.getElementById('productDetailModal').classList.add('hidden');
+        }
+
+        // --- INTERACTIVE SKINCARE QUIZ CONTROLLER ---
+        function openQuiz() {
+            currentQuizStep = 1;
+            quizAnswers = { skinType: '', concern: '', age: '' };
+            
+            // Show modal
+            const modal = document.getElementById('quizModal');
+            modal.classList.remove('hidden');
+            
+            showQuizStep(1);
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.add('hidden');
+        }
+
+        function showQuizStep(step) {
+            currentQuizStep = step;
+
+            // Hide all steps
+            const steps = document.querySelectorAll('.quiz-step');
+            steps.forEach(s => s.classList.add('hidden'));
+
+            // Show target
+            const targetStep = document.getElementById(`quizStep${step}`);
+            if (targetStep) targetStep.classList.remove('hidden');
+
+            // Set footer controls
+            const prevBtn = document.getElementById('quizPrevBtn');
+            const nextBtn = document.getElementById('quizNextBtn');
+            const addBundleBtn = document.getElementById('quizAddBundleBtn');
+            const indicatorsContainer = document.getElementById('quizProgressIndicators');
+
+            // Indicators active dots styling
+            if (step <= 3) {
+                indicatorsContainer.classList.remove('hidden');
+                addBundleBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+
+                const dots = indicatorsContainer.children;
+                for (let i = 0; i < dots.length; i++) {
+                    if (i === step - 1) {
+                        dots[i].className = 'w-2 h-2 rounded-full bg-brand-sage transition-all scale-125';
+                    } else {
+                        dots[i].className = 'w-2 h-2 rounded-full bg-brand-sand transition-all';
+                    }
+                }
+            } else {
+                indicatorsContainer.classList.add('hidden');
+            }
+
+            // Back button rules
+            if (step === 1) {
+                prevBtn.classList.add('opacity-0', 'pointer-events-none');
+            } else if (step <= 3) {
+                prevBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                prevBtn.classList.add('hidden');
+            }
+
+            // Disable Next step unless answer is selected
+            if (step === 1 && !quizAnswers.skinType) {
+                nextBtn.setAttribute('disabled', 'true');
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else if (step === 2 && !quizAnswers.concern) {
+                nextBtn.setAttribute('disabled', 'true');
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else if (step === 3 && !quizAnswers.age) {
+                nextBtn.setAttribute('disabled', 'true');
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.removeAttribute('disabled');
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function selectQuizOption(step, value) {
+            // Apply answer data
+            if (step === 1) {
+                quizAnswers.skinType = value;
+            } else if (step === 2) {
+                quizAnswers.concern = value;
+            } else if (step === 3) {
+                quizAnswers.age = value;
+            }
+
+            // Stylize option buttons to indicate selection
+            const currentStepEl = document.getElementById(`quizStep${step}`);
+            const buttons = currentStepEl.querySelectorAll('.quiz-option-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('border-brand-sage', 'bg-brand-sand/50', 'ring-1', 'ring-brand-sage');
+                btn.classList.add('border-brand-sand', 'bg-white');
+            });
+
+            // Highlight chosen item (find by matching action arguments)
+            event.currentTarget.classList.add('border-brand-sage', 'bg-brand-sand/50', 'ring-1', 'ring-brand-sage');
+            event.currentTarget.classList.remove('border-brand-sand', 'bg-white');
+
+            // Move to next step immediately for elegant fast flow
+            setTimeout(() => {
+                nextQuizStep();
+            }, 250);
+        }
+
+        function nextQuizStep() {
+            if (currentQuizStep < 3) {
+                showQuizStep(currentQuizStep + 1);
+            } else if (currentQuizStep === 3) {
+                // Show loading screen
+                showQuizStep('Loading');
+                
+                // Process routine output bundle
+                setTimeout(() => {
+                    generateRoutineBundle();
+                    showQuizStep('Result');
+                    
+                    // Adjust footers
+                    document.getElementById('quizNextBtn').classList.add('hidden');
+                    document.getElementById('quizAddBundleBtn').classList.remove('hidden');
+                }, 1500); // 1.5 seconds calculation mock simulation
+            }
+        }
+
+        function prevQuizStep() {
+            if (currentQuizStep > 1) {
+                showQuizStep(currentQuizStep - 1);
+            }
+        }
+
+        function generateRoutineBundle() {
+            const recommendationsContainer = document.getElementById('quizRecommendations');
+            const bundleOriginalPriceEl = document.getElementById('bundleOriginalPrice');
+            const bundleDiscountedPriceEl = document.getElementById('bundleDiscountedPrice');
+
+            // Select 3 items dynamically to make a synergistic 3-step routine
+            // Cleanser step: Always use Oats Cleanser
+            const step1 = PRODUCTS_DB[0]; // Prebiotic Cleanser
+
+            // Serum treatment step: Target by concern
+            let step2 = PRODUCTS_DB[1]; // Hydrating HA Serum fallback
+            if (quizAnswers.concern === 'antiaging') {
+                step2 = PRODUCTS_DB[4]; // Retinol
+            } else if (quizAnswers.concern === 'brightening') {
+                step2 = PRODUCTS_DB[2]; // Vitamin C
+            } else if (quizAnswers.concern === 'acne') {
+                step2 = PRODUCTS_DB[5]; // BHA spot corrector
+            }
+
+            // Moisturizer step: Target by skin type
+            let step3 = PRODUCTS_DB[3]; // Ceramide Barrier repair moisturizer
+            if (quizAnswers.skinType === 'oily') {
+                step3 = PRODUCTS_DB[5]; // spot correction / acne balance cream
+            }
+
+            // Save recommendation bundle IDs to window object so checkout handles easily
+            window.activeRoutineIds = [step1.id, step2.id, step3.id];
+
+            // Render recommendation cards
+            const recommendedProducts = [step1, step2, step3];
+            const originalSum = recommendedProducts.reduce((acc, curr) => acc + curr.price, 0);
+            const discountedSum = originalSum * 0.85; // 15% Bundle Discount
+
+            bundleOriginalPriceEl.textContent = `$${originalSum.toFixed(2)}`;
+            bundleDiscountedPriceEl.textContent = `$${discountedSum.toFixed(2)}`;
+
+            recommendationsContainer.innerHTML = recommendedProducts.map((p, idx) => {
+                const stepLabel = idx === 0 ? "Step 1: Cleanse" : idx === 1 ? "Step 2: Correct" : "Step 3: Moisture Seal";
+                return `
+                    <div class="bg-white p-4 rounded-xl border border-brand-sand text-center space-y-2 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] uppercase tracking-wider text-brand-sage font-bold block bg-brand-sand py-0.5 px-2 rounded-full mb-1 inline-block">
+                                ${stepLabel}
+                            </span>
+                            <img src="${p.img}" alt="${p.name}" class="w-16 h-16 rounded-full object-cover mx-auto border border-brand-sand">
+                            <h5 class="text-xs font-semibold text-brand-charcoal line-clamp-1 mt-1">${p.name}</h5>
+                            <p class="text-[10px] text-brand-charcoal/50 leading-relaxed max-w-[150px] mx-auto">${p.ingredients.slice(0, 2).join(' + ')}</p>
+                        </div>
+                        <span class="text-xs font-serif font-bold text-brand-sage block mt-2">$${p.price.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addAllQuizItemsToCart() {
+            if (!window.activeRoutineIds) return;
+
+            // Add all items
+            window.activeRoutineIds.forEach(id => {
+                const product = PRODUCTS_DB.find(p => p.id === id);
+                if (product) {
+                    const existing = currentCart.find(item => item.product.id === id);
+                    if (existing) {
+                        existing.quantity += 1;
+                    } else {
+                        currentCart.push({ product: product, quantity: 1 });
+                    }
+                }
+            });
+
+            closeQuiz();
+            showToast("Complete customized ritual added to bag (15% package deal applied!)");
+            updateCartUI();
+            toggleCart(); // Expand cart to confirm
+        }
+
+        // --- CUSTOM TOAST NOTIFICATIONS ---
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = "flex items-center gap-2.5 bg-brand-charcoal text-brand-cream py-3.5 px-5 rounded-lg shadow-xl text-xs tracking-wider uppercase font-semibold pointer-events-auto transition-all duration-300 translate-y-2 opacity-0";
+            toast.innerHTML = `
+                <i data-lucide="info" class="w-4 h-4 text-brand-accent animate-bounce"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Trigger animation in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 50);
+
+            // Disappear after 3.5 seconds
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // --- NEWSLETTER SIGNUP ---
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const input = form.querySelector('input');
+            
+            showToast(`Thank you! ${input.value} is now registered for small-batch rewards.`);
+            input.value = '';
+        }
+
+        // --- MOBILE MENU ---
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
